@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ZetLauncher (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ZetLauncher (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
