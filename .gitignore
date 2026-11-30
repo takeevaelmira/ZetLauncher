@@ -1,52 +1,67 @@
-# Prerequisites
-*.d
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.csproj.user
+*.sln.docstates
+*.userprefs
+*.rsuser
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
+*.pfx
+*.p12
+*.snk
+*.pem
+*.key
+*.keys
+*.jks
+*.keystore
+*.pubxml.user
+secrets.json
+appsettings.Development.json
+.env
+.env.*
 
-# Linker output
-*.ilk
-*.map
-*.exp
+AppPackages/
+BundleArtifacts/
+Generated Files/
+*.msix
+*.msixbundle
+*.msixupload
+*.appx
+*.appxbundle
+*.appxupload
+*.appinstaller
+_pkginfo.txt
+publish/
+PublishProfiles/
 
-# Precompiled Headers
-*.gch
-*.pch
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+project.lock.json
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
-
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
-
-# Debug files
-*.dSYM/
-*.su
-*.idb
+TestResults/
+*.log
+*.tmp
+*.cache
 *.pdb
+*.ilk
+*.binlog
 
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+data/
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
