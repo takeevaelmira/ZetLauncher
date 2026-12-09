@@ -708,11 +708,47 @@ namespace ZetLauncher
             catch (Exception ex) when (!ctx.Ct.IsCancellationRequested)
             {
                 string? id = FindLoaderVersionId("Forge", mcVersion);
-                if (id == null) throw;
+                if (id == null || !LoaderFilesComplete(id)) throw;
 
                 Log($"[Forge] Ошибка в конце установки, но версия уже есть: {id}. {ex.Message}");
                 ctx.Report(1);
                 return id;
+            }
+        }
+
+        private bool LoaderFilesComplete(string versionId)
+        {
+            try
+            {
+                string json = System.IO.Path.Combine(path.BasePath, "versions", versionId, versionId + ".json");
+                if (!File.Exists(json)) return false;
+
+                using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(json));
+                if (!doc.RootElement.TryGetProperty("libraries", out var libs)) return true;
+
+                foreach (var lib in libs.EnumerateArray())
+                {
+                    if (lib.TryGetProperty("rules", out _)) continue;
+                    if (!lib.TryGetProperty("downloads", out var downloads)
+                        || !downloads.TryGetProperty("artifact", out var artifact)) continue;
+
+                    string relative = ReadStr(artifact, "path");
+                    if (relative == "") continue;
+
+                    string file = System.IO.Path.Combine(path.BasePath, "libraries",
+                        relative.Replace('/', System.IO.Path.DirectorySeparatorChar));
+                    if (!File.Exists(file))
+                    {
+                        Log($"[Loader] Не хватает библиотеки: {relative}");
+                        return false;
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Log($"[Loader] Не удалось проверить файлы {versionId}: {ex.Message}");
+                return true;
             }
         }
 
@@ -750,6 +786,19 @@ namespace ZetLauncher
             }
 
             string? existing = modded ? FindLoaderVersionId(loader, mcVersion) : null;
+            if (existing != null && loader != "Fabric" && !LoaderFilesComplete(existing))
+            {
+                Log($"Файлы загрузчика {existing} не докачаны, ставим заново");
+                try
+                {
+                    Directory.Delete(System.IO.Path.Combine(path.BasePath, "versions", existing), true);
+                    existing = null;
+                }
+                catch (Exception ex)
+                {
+                    Log($"Не удалось удалить повреждённую установку {existing}: {ex.Message}");
+                }
+            }
             bool needVanilla = !modded || !IsVanillaInstalled(mcVersion);
             bool fabric = loader == "Fabric";
 
