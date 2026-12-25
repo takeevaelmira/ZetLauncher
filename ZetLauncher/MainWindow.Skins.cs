@@ -28,7 +28,7 @@ namespace ZetLauncher
 {
     public sealed partial class MainWindow
     {
-        private const string SkinServerUrl = "https://zetlauncherskins-production.up.railway.app";
+        private const string SkinServerUrl = "https://zetlauncher-skins.khanzhynmuslim.workers.dev";
 
         private static string SkinServer => SkinServerUrl.TrimEnd('/');
 
